@@ -1,6 +1,6 @@
 import { Command } from "commander";
 
-import { interactiveLogin } from "../auth/login.js";
+import { browserLogin, emailLogin } from "../auth/login.js";
 import { clearCredentials, loadCredentials, resolveAuth, saveCredentials } from "../auth/token-store.js";
 import { apiRequest } from "../client/http.js";
 import { fetchManifest } from "../client/manifest.js";
@@ -10,10 +10,15 @@ import { formatOutput } from "../output/formatter.js";
 export function registerAuthCommands(program: Command): void {
   program
     .command("login")
-    .description("Login with email and verification code")
+    .description("Login via browser authorization (use --email for email+code fallback)")
     .option("--base-url <url>", "Base URL of the auth service", DEFAULT_BASE_URL)
-    .action(async (opts: { baseUrl: string }) => {
-      await interactiveLogin(opts.baseUrl);
+    .option("--email", "Use email + verification code instead of browser")
+    .action(async (opts: { baseUrl: string; email?: boolean }) => {
+      if (opts.email) {
+        await emailLogin(opts.baseUrl);
+      } else {
+        await browserLogin(opts.baseUrl);
+      }
     });
 
   program
