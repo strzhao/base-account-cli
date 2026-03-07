@@ -11,7 +11,7 @@ export async function run(): Promise<void> {
   program
     .name("ba")
     .description("CLI for base-account system — designed for AI agents")
-    .version("0.2.0");
+    .version(__VERSION__);
 
   // Auth commands are always available
   registerAuthCommands(program);
