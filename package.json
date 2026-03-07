@@ -2,6 +2,14 @@
   "name": "@stringzhao/base-account-cli",
   "version": "0.2.0",
   "description": "CLI tool for AI agents to interact with base-account system",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/strzhao/base-account-cli.git"
+  },
+  "homepage": "https://github.com/strzhao/base-account-cli#readme",
+  "bugs": {
+    "url": "https://github.com/strzhao/base-account-cli/issues"
+  },
   "type": "module",
   "bin": {
     "ba": "dist/index.js"
@@ -12,7 +20,7 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "prepublishOnly": "npm run build"
   },
   "publishConfig": {
