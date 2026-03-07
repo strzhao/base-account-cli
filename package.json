@@ -1,6 +1,6 @@
 {
   "name": "@stringzhao/base-account-cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "CLI tool for AI agents to interact with base-account system",
   "repository": {
     "type": "git",
